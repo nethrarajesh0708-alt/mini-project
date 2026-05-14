@@ -69,10 +69,10 @@ if($_SESSION['name']==''){
                     <i class="uil uil-user"></i>
                     <span class="link-name">Profile</span>
                 </a></li>
-                <!-- <li><a href="#">
-                    <i class="uil uil-share"></i>
-                    <span class="link-name">Share</span>
-                </a></li> -->
+                <li><a href="predict.php">
+                    <i class="uil uil-robot"></i>
+                    <span class="link-name">ML Predict</span>
+                </a></li>
             </ul>
             
             <ul class="logout-mode">

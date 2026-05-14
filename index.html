@@ -1,116 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <!-- <link rel="stylesheet" href="home.css"> -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Donate — Fight Hunger, Reduce Waste</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0fdf7 0%, #e8faf2 50%, #f5fff9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .landing-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .landing-header .logo-text {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -1px;
+    }
+    .landing-header .logo-text span { color: var(--green); }
+    .landing-header p {
+      margin-top: 12px;
+      font-size: 17px;
+      color: var(--gray);
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 860px;
+      width: 100%;
+    }
+
+    .role-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      transition: var(--transition);
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .role-card:hover {
+      border-color: var(--green);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(6,193,103,0.18);
+    }
+
+    .role-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 20px;
+    }
+    .icon-user     { background: #e8faf2; color: var(--green); }
+    .icon-admin    { background: #fff3e0; color: #f57c00; }
+    .icon-delivery { background: #e3f2fd; color: #1976d2; }
+
+    .role-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+    .role-card p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .role-btn {
+      display: inline-block;
+      padding: 10px 28px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .role-card:hover .role-btn-green  { background: var(--green); color: var(--white); }
+    .role-card:hover .role-btn-orange { background: #f57c00; color: var(--white); }
+    .role-card:hover .role-btn-blue   { background: #1976d2; color: var(--white); }
+    .role-btn-green  { background: var(--green-light); color: var(--green-dark); }
+    .role-btn-orange { background: #fff3e0; color: #f57c00; }
+    .role-btn-blue   { background: #e3f2fd; color: #1976d2; }
+
+    .stats-bar {
+      display: flex;
+      gap: 48px;
+      margin-top: 56px;
+      text-align: center;
+    }
+    .stat-item strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .stat-item span { font-size: 13px; color: var(--gray); }
+
+    @media (max-width: 768px) {
+      .role-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .landing-header .logo-text { font-size: 32px; }
+      .stats-bar { gap: 28px; }
+      .stat-item strong { font-size: 22px; }
+    }
+  </style>
 </head>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,500;0,700;0,800;1,400;1,600&display=swap');
-    
-
-
-    .logo{
-        padding-top: 30px;
-        font-size: 35px;
-        text-align: center;
-        font-family: 'Poppins', sans-serif;
-
-    }
-    .para{
-        text-align: center;
-        font-size: 30px;
-        font-family: 'Poppins', sans-serif;
-
-    }
-    a{
-        /* text-align: center; */
-        display: inline-block;
-  /* font-size: 1em; */
-  font-size: 20px;
-  background:#06C167;
-  padding: 10px 30px;
-  /* text-transform: uppercase; */
-  text-decoration: none;
-  font-weight: 500;
-  margin:10px auto 10px auto;
-  color: #fff;
-  letter-spacing: 2px;
-  transition: 0.2s;
-    }
-    a:hover {
-     letter-spacing: 6px;
-    }
-    .log{
-        /* width: 50%; */
-        margin: auto;
-        display:grid;
-        align-items: center;
-        
-    
-        /* border: 1px solid black; */
-        /* align-items: center; */
-        
-    }
-    .add{
-        margin: auto;
-        display:inline-block;
-        align-items:center;
-        padding-left: 540px;
-    }
-    #delivery{
-
-    }
-    /* .log img{
-        margin: auto;
-        width: auto;
-        height: auto;
-    } */
-
-@media only screen and (max-width: 768px) {
-    .logo{
-        font-size: 30px;
-        padding:50px 50px 20px 50px;
-    }
-    .para{
-        font-size: 20px;
-    }
-    a{
-        font-size: 18px;
-    }
-    .add{
-        margin: auto;
-        display:inline-block;
-        align-items:center;
-        padding-left: 30px;
-    }
-}
-</style>
 <body>
-    <p class="logo"> Welcome to Food <b style="color: #06C167; ">Donate</b></p>
-    <p class="para"> Login as</p>
-<div class="log">
-    <!-- <img src="userlog.jpg" alt=""> -->
-    <a href="signup.php">User </a>
-    <a href="admin/signup.php">Admin</a>
-    <i class="fa-solid fa-moped"></i>
- 
-    <a href="delivery/deliverysignup.php" id="delivery">    <i class="fa-regular fa-moped"></i> Delivery</a>
-   
-  
-</div>
 
-<div class="add">
- 
-</div>
+  <div class="landing-header">
+    <div class="logo-text">Food <span>Donate</span></div>
+    <p>Connecting food donors with those in need — reducing waste, fighting hunger.</p>
+  </div>
 
+  <div class="role-grid">
+    <a href="signup.php" class="role-card">
+      <div class="role-icon icon-user">
+        <i class="fa-solid fa-user"></i>
+      </div>
+      <h3>User</h3>
+      <p>Donate your excess food from restaurants, events, or home to help those in need.</p>
+      <span class="role-btn role-btn-green">Get Started →</span>
+    </a>
 
-    
+    <a href="admin/signup.php" class="role-card">
+      <div class="role-icon icon-admin">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h3>Admin / NGO</h3>
+      <p>Manage donations, assign pickups, and track food distribution in your district.</p>
+      <span class="role-btn role-btn-orange">Get Started →</span>
+    </a>
+
+    <a href="delivery/deliverysignup.php" class="role-card">
+      <div class="role-icon icon-delivery">
+        <i class="fa-solid fa-motorcycle"></i>
+      </div>
+      <h3>Delivery</h3>
+      <p>Pick up donated food and deliver it to NGOs and charities in your city.</p>
+      <span class="role-btn role-btn-blue">Get Started →</span>
+    </a>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <strong>6+</strong>
+      <span>Donations Made</span>
+    </div>
+    <div class="stat-item">
+      <strong>3+</strong>
+      <span>Active Donors</span>
+    </div>
+    <div class="stat-item">
+      <strong>2</strong>
+      <span>NGOs Served</span>
+    </div>
+    <div class="stat-item">
+      <strong>3</strong>
+      <span>Districts Covered</span>
+    </div>
+  </div>
+
 </body>
 </html>

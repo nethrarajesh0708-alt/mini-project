@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Donate - Updated Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; }
+        
+        .navbar {
+            background: #fff;
+            padding: 15px 80px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo { font-size: 24px; font-weight: 800; color: #333; }
+        .nav-logo span { color: #06C167; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #333; font-weight: 500; }
+        .nav-links a.active { color: #06C167; }
+
+        .hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: white;
+            padding: 100px 80px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 48px; margin-bottom: 20px; }
+        .hero h1 span { color: #06C167; }
+        .hero p { font-size: 18px; margin-bottom: 30px; color: #aaa; }
+        .hero a {
+            display: inline-block;
+            background: #06C167;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .stats {
+            background: #06C167;
+            padding: 50px 80px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-item strong { display: block; font-size: 36px; color: white; }
+        .stat-item span { color: rgba(255,255,255,0.8); }
+
+        .how-it-works {
+            padding: 80px;
+            background: #f9f9f9;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .section-title span { color: #06C167; }
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 60px;
+            font-size: 18px;
+        }
+
+        /* MAIN STEPS GRID - 4 COLUMNS */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* REGULAR STEP CARDS */
+        .step-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .step-card:hover { transform: translateY(-5px); }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: #06C167;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .step-icon {
+            width: 70px;
+            height: 70px;
+            background: #e8f5e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-size: 28px;
+            color: #06C167;
+        }
+
+        .step-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .step-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* GREEN RECEIVERS BOX - STEP 4 */
+        .receivers-card {
+            background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%) !important;
+            border: 3px solid #06C167 !important;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .receivers-card:hover {
+            transform: translateY(-8px) !important;
+            box-shadow: 0 15px 40px rgba(6, 193, 103, 0.3) !important;
+        }
+
+        .receivers-card .step-number {
+            background: #06C167 !important;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(6, 193, 103, 0.4);
+        }
+
+        .receivers-card .step-icon {
+            background: #06C167 !important;
+            color: white !important;
+            box-shadow: 0 5px 15px rgba(6, 193, 103, 0.3);
+        }
+
+        .receivers-card h3 {
+            color: #155724 !important;
+            font-weight: 800 !important;
+        }
+
+        .receivers-card p {
+            color: #155724 !important;
+            font-weight: 500 !important;
+        }
+
+        .green-btn {
+            background: #06C167;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            padding: 40px 80px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .steps-container { grid-template-columns: 1fr; }
+            .navbar, .hero, .stats, .how-it-works, .footer { padding-left: 20px; padding-right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-logo">Food <span>Donate</span></div>
+        <div class="nav-links">
+            <a href="home.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="profile.php">Profile</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Share Food, Spread <span>Kindness</span></h1>
+        <p>Connecting food donors with NGOs and charities to ensure no meal goes to waste.</p>
+        <a href="fooddonateform.php">
+            <i class="fa-solid fa-hand-holding-heart"></i> Donate Food Now
+        </a>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stat-item">
+            <strong>6+</strong>
+            <span>Donations Made</span>
+        </div>
+        <div class="stat-item">
+            <strong>3+</strong>
+            <span>Active Donors</span>
+        </div>
+        <div class="stat-item">
+            <strong>2</strong>
+            <span>NGOs Served</span>
+        </div>
+        <div class="stat-item">
+            <strong>3</strong>
+            <span>Districts Covered</span>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works">
+        <h2 class="section-title">How It <span>Works</span></h2>
+        <p class="section-subtitle">Four simple steps to turn your excess food into someone's next meal.</p>
+        
+        <div class="steps-container">
+            
+            <!-- STEP 1 -->
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <h3>Register & Login</h3>
+                <p>Create your account as a donor, NGO admin, or delivery person in under a minute.</p>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-icon">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </div>
+                <h3>Donate Food</h3>
+                <p>Fill in the food details — type, quantity, and pickup address. We handle the rest.</p>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <h3>Cook Smarter</h3>
+                <p>Have leftover ingredients? Get instant recipe recommendations before you donate!</p>
+                <span style="background: #e8f5e8; color: #155724; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600;">🍳 Get Recipes →</span>
+            </div>
+
+            <!-- STEP 4 - GREEN RECEIVERS BOX -->
+            <div class="step-card receivers-card" onclick="showReceivers()">
+                <div class="step-number">4</div>
+                <div class="step-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3>Receivers Info</h3>
+                <p>View information of NGOs and charities who have requested your donated food including their contact details.</p>
+                <span class="green-btn">👥 View Receivers →</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div style="font-size: 24px; font-weight: 800; margin-bottom: 10px;">
+            Food <span style="color: #06C167;">Donate</span>
+        </div>
+        <p style="color: #aaa; margin-bottom: 20px;">Collecting excess food from donors and distributing it to those in need.</p>
+        <p style="color: #666;">Food Donate © 2026 — All rights reserved.</p>
+    </footer>
+
+    <script>
+        function showReceivers() {
+            alert('🎉 RECEIVERS INFORMATION:\n\n' +
+                  '🏢 NGO: Akshaya Patra Foundation\n' +
+                  '📧 Email: contact@akshayapatra.org\n' +
+                  '📞 Phone: +91 9876543210\n' +
+                  '📍 Location: Sriperumbudur\n' +
+                  '🍽️ Requested: Cooked Rice & Dal\n\n' +
+                  '🏢 NGO: Robin Hood Army\n' +
+                  '📧 Email: chennai@robinhoodarmy.com\n' +
+                  '📞 Phone: +91 9865432100\n' +
+                  '📍 Location: Pennalur\n' +
+                  '🍽️ Requested: Packed Meals\n\n' +
+                  '🏢 NGO: Feeding India\n' +
+                  '📧 Email: help@feedingindia.org\n' +
+                  '📞 Phone: +91 9944332211\n' +
+                  '📍 Location: Kanchipuram\n' +
+                  '🍽️ Requested: Fresh Vegetables');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,25 +1,36 @@
 <?php
 session_start();
 include 'connection.php';
+require_once 'PHPMailer/mailer.php';
 
 if (isset($_POST['feedback'])) {
-  $email = $_POST['email'];
-  $name = $_POST['name'];
-  $msg = $_POST['message'];
-  $sanitized_emailid =  mysqli_real_escape_string($connection, $email);
-  $sanitized_name =  mysqli_real_escape_string($connection, $name);
-  $sanitized_msg =  mysqli_real_escape_string($connection, $msg);
-  $query="insert into user_feedback(name,email,message) values('$sanitized_name','$sanitized_emailid','$sanitized_msg')";
-  $query_run= mysqli_query($connection, $query);
-  if($query_run)
-  {
-    //echo '<script type="text/javascript">alert("data saved")</script>';
-      header("location:contact.html");
-     
-  }
-  else{
-      echo '<script type="text/javascript">alert("data not saved")</script>'; 
-  }
+  $email   = mysqli_real_escape_string($connection, $_POST['email']);
+  $name    = mysqli_real_escape_string($connection, $_POST['name']);
+  $msg     = mysqli_real_escape_string($connection, $_POST['message']);
 
+  // Save to DB
+  $query     = "insert into user_feedback(name,email,message) values('$name','$email','$msg')";
+  $query_run = mysqli_query($connection, $query);
+
+  if ($query_run) {
+    // 1. Send confirmation to the user
+    sendEmail(
+      $email, $name,
+      "We received your message — Food Donate",
+      contactConfirmationEmail($name, $msg)
+    );
+
+    // 2. Notify admin
+    sendEmail(
+      ADMIN_EMAIL, "Food Donate Admin",
+      "New Contact Message from $name",
+      adminContactNotificationEmail($name, $email, $msg)
+    );
+
+    header("location:contact.html?sent=1");
+    exit;
+  } else {
+    echo '<script>alert("Message could not be saved. Please try again.")</script>';
+  }
 }
 ?>

@@ -1,131 +1,512 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="home.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Food Donate</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--black) 0%, #1a1a1a 100%);
+      padding: 100px 80px 80px;
+      text-align: center;
+    }
+    .page-hero h1 { font-size: 48px; font-weight: 800; color: var(--white); margin-bottom: 16px; }
+    .page-hero h1 span { color: var(--green); }
+    .page-hero p { color: #aaa; font-size: 17px; max-width: 560px; margin: 0 auto; }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .mission-text h2 { font-size: 34px; font-weight: 700; color: var(--black); margin-bottom: 16px; }
+    .mission-text h2 span { color: var(--green); }
+    .mission-text p { color: var(--gray); font-size: 16px; line-height: 1.8; margin-bottom: 16px; }
+    .mission-img img { width: 100%; border-radius: 20px; box-shadow: var(--shadow); }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .value-card {
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 20px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .value-card:hover { transform: translateY(-5px); }
+    .value-icon {
+      width: 60px; height: 60px;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; color: var(--green);
+      margin: 0 auto 18px;
+    }
+    .value-card h3 { font-size: 17px; font-weight: 700; color: var(--black); margin-bottom: 10px; }
+    .value-card p  { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+    .map-section { background: var(--gray-light); }
+    .map-section iframe {
+      width: 100%;
+      height: 420px;
+      border-radius: 16px;
+      border: none;
+      box-shadow: var(--shadow);
+    }
+
+    /* FEEDBACK */
+    .feedback-section { background: var(--white); }
+    .feedback-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+      justify-content: center;
+    }
+    .tab-btn {
+      padding: 10px 28px;
+      border-radius: 50px;
+      border: 2px solid #e0e0e0;
+      background: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: 0.2s;
+      color: var(--gray);
+    }
+    .tab-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .feedback-form-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+    .feedback-form-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+    .feedback-form-card p {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+    .star-rating {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+    }
+    .star-rating input { display: none; }
+    .star-rating label {
+      font-size: 28px;
+      color: #ddd;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .star-rating input:checked ~ label,
+    .star-rating label:hover,
+    .star-rating label:hover ~ label { color: #f59e0b; }
+    .feedback-submit {
+      width: 100%;
+      padding: 13px;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: 0.2s;
+      margin-top: 8px;
+    }
+    .feedback-submit:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .feedback-success {
+      display: none;
+      background: var(--green-light);
+      border: 1px solid var(--green);
+      color: var(--green-dark);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    /* Reviews display */
+    .reviews-card {
+      background: var(--gray-light);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .reviews-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+    .review-item {
+      background: white;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .review-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .review-name { font-size: 14px; font-weight: 600; color: var(--black); }
+    .review-role {
+      font-size: 11px;
+      padding: 2px 10px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+    .role-donor    { background: #e3f2fd; color: #1976d2; }
+    .role-receiver { background: #e8f5e9; color: #2e7d32; }
+    .review-stars  { color: #f59e0b; font-size: 13px; margin-left: auto; }
+    .review-text   { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+    @media (max-width: 768px) {
+      .page-hero { padding: 70px 20px 50px; }
+      .page-hero h1 { font-size: 32px; }
+      .mission-grid { grid-template-columns: 1fr; }
+      .mission-img { display: none; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  </style>
 </head>
 <body>
-    <header>
-        <div class="logo">Food <b style="color: #06C167;">Donate</b></div>
-        <div class="hamburger">
-            <div class="line"></div>
-            <div class="line"></div>
-            <div class="line"></div>
-        </div>
-        <nav class="nav-bar">
-            <ul>
-                <li><a href="home.html" >Home</a></li>
-                <li><a href="#about" class="active" >About</a></li>
-                <li><a href="contact.html" >Contact</a></li>
-                <li><a href="profile.php" >Profile</a></li>
-            </ul>
-        </nav>
-    </header>
-    <script>
-        hamburger=document.querySelector(".hamburger");
-        hamburger.onclick =function(){
-            navBar=document.querySelector(".nav-bar");
-            navBar.classList.toggle("active");
-        }
-    </script>
-    <style>
-       
-        
-        .coverc{
-          width: 100%;
-          height: 400px;
-          background:url('img/about3.jpg')no-repeat;
-    background-size: cover;
-    display: grid;
-    place-items:center;
-    padding-top: 8rem;
- 
-        } 
-        .title{
-          font-size: 38px;
-          text-align: center;
-          align-items: center; 
-        }
-       
-        .para p{
-            font-size: 23px;
-            margin-left: 20px;
-            margin-right: 20px;
-        }
-          @media (max-width: 767px) {
-            .para p{
-               font-size: 16px;
-               /* margin-left: 10px; */
-              }
-            #pptslide{
-                height: 200px;
-                width: 300px;
 
-            }
-            #map{
-              height: 200px;
-                width: 300px;
+  <nav class="navbar">
+    <div class="nav-logo">Food <span>Donate</span></div>
+    <div class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="home.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="profile.php">Profile</a>
+    </div>
+  </nav>
 
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <h1>About <span>Us</span></h1>
+    <p>We're on a mission to eliminate food waste and feed those in need across Tamil Nadu.</p>
+  </section>
 
-            }
-            #overview{
-              height: 200px;
-                width: 300px;
-            }
-            
-        .title{
-          font-size: 28px;
-          margin: 10px;
-          text-align: center;
-          align-items: center; 
-        }
-       
-
-          }
-     
-    </style>
-    <br>
-    <br>
-    <!-- <section class="coverc">
-        
-    
-    </section> -->
-    <p class="title">"Welcome to <u> Food Donate</u> "</p>
-    <br>
-    <br>
-    <br>
-        <p class="heading">About us</p>
-        <!-- <p  style=" font-size:30px ; text-align: center;" > ABOUT <span>US</span> </p> -->
-      
-        <!-- <br> -->
-      <div class="para">
-        <!-- <p>"Welcome to Food Donate, India's largest and most trusted donating platform that connects donors to verified nonprofits. FoodDonate helps you become a ray of hope for people in need. Choose a cause that is close to your heart and join hands with millions of donors like you who aim to make this world a better place."</p> -->
-      
+  <!-- MISSION -->
+  <section class="section">
+    <div class="mission-grid">
+      <div class="mission-text">
+        <h2>Our <span>Mission</span></h2>
         <p>We are a team of passionate individuals committed to addressing the issue of food waste in India. Our goal is to create a system that connects food donors with charities and NGOs, while also reducing the environmental impact of food waste.</p>
+        <p>According to the United Nations, India is the world's second-largest food producer, yet it also has one of the highest rates of food waste. This waste has a significant impact on the environment, as well as on food security in the country.</p>
+        <a href="fooddonateform.php" class="btn btn-primary" style="margin-top:8px">Start Donating</a>
       </div>
-      <br>
- 
-      
-    
-      <br>
-      
+      <div class="mission-img">
+        <img src="img/p4.jpeg" alt="Our Mission">
+      </div>
+    </div>
+  </section>
 
+  <!-- VALUES -->
+  <section class="section" style="background:var(--gray-light)">
+    <p class="section-title">What We <span>Stand For</span></p>
+    <div class="divider"></div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon"><i class="fa-solid fa-heart"></i></div>
+        <h3>Compassion</h3>
+        <p>Every meal donated is an act of kindness that directly impacts someone's life.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><i class="fa-solid fa-leaf"></i></div>
+        <h3>Sustainability</h3>
+        <p>Reducing food waste is one of the most effective ways to protect our environment.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h3>Community</h3>
+        <p>We build bridges between donors, NGOs, and delivery volunteers across districts.</p>
+      </div>
+    </div>
+  </section>
 
-<div class="map"  style="  text-align: center; padding-bottom: 50px;" >
-<p  style=" font-size:30px ;" > Location  </p>
-<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.2518547826976!2d78.14534951744383!3d9.912970000000008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c5077610d357%3A0x69066b558478379a!2sThiagarajar%20College!5e0!3m2!1sen!2sin!4v1677633156837!5m2!1sen!2sin" width="777" height="473" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" id="map"></iframe>
-     </div>
+  <!-- FEEDBACK SECTION -->
+  <section class="section feedback-section">
+    <p class="section-title">Share Your <span>Experience</span></p>
+    <div class="divider"></div>
+    <p class="section-sub">We value feedback from both donors and receivers. Help us improve!</p>
 
+    <!-- Tabs -->
+    <div class="feedback-tabs">
+      <button class="tab-btn active" onclick="switchTab('donor', this)">
+        <i class="fa-solid fa-hand-holding-heart"></i> I'm a Donor
+      </button>
+      <button class="tab-btn" onclick="switchTab('receiver', this)">
+        <i class="fa-solid fa-people-group"></i> I'm a Receiver / NGO
+      </button>
+    </div>
 
-     <!-- <p class="heading"> Our Story</p>
-     <div class="para">
-       <p>Our journey began with a realization that food waste is a significant problem in India. According to a report by the United Nations, India is the world's second-largest food producer, yet it also has one of the highest rates of food waste. This waste has a significant impact on the environment, as well as on food security in the country.</p>
-     </div> -->
-     <!-- <div class="overview"  style="  text-align: center; padding-bottom: 50px;" >
-      <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width=1400 height=800 src="https://edrawcloudpublicus.s3.amazonaws.com/viewer/self/3094230/share/2023-3-2/1677763924/main.svg" id="overview"></iframe>
-     </div> -->
+    <div class="feedback-grid">
+
+      <!-- FORM -->
+      <div class="feedback-form-card">
+        <div id="donor-header">
+          <h3>💚 Donor Feedback</h3>
+          <p>How was your donation experience? Your feedback helps us serve better.</p>
+        </div>
+        <div id="receiver-header" style="display:none">
+          <h3>🤝 Receiver / NGO Feedback</h3>
+          <p>How was the food quality and delivery? Let us know your experience.</p>
+        </div>
+
+        <div class="feedback-success" id="feedbackSuccess">
+          ✅ Thank you for your feedback! It means a lot to us. 💚
+        </div>
+
+        <form id="feedbackForm">
+          <input type="hidden" id="feedbackRole" value="donor">
+
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="fb_name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="fb_email" placeholder="Enter your email" required>
+          </div>
+
+          <!-- Donor specific -->
+          <div id="donor-fields">
+            <div class="form-group">
+              <label>What did you donate?</label>
+              <select id="fb_donate_type">
+                <option value="cooked-food">🍛 Cooked Food</option>
+                <option value="raw-food">🥦 Raw Food</option>
+                <option value="packed-food">📦 Packed Food</option>
+                <option value="food-waste">🌱 Food Waste / Organic</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Receiver specific -->
+          <div id="receiver-fields" style="display:none">
+            <div class="form-group">
+              <label>Organisation / NGO Name</label>
+              <input type="text" id="fb_org" placeholder="e.g. Robin Hood Army">
+            </div>
+            <div class="form-group">
+              <label>Food Quality Received</label>
+              <select id="fb_quality">
+                <option value="excellent">⭐ Excellent</option>
+                <option value="good">👍 Good</option>
+                <option value="average">😐 Average</option>
+                <option value="poor">👎 Needs Improvement</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Rate Your Experience</label>
+            <div class="star-rating">
+              <input type="radio" id="s5" name="rating" value="5"><label for="s5">★</label>
+              <input type="radio" id="s4" name="rating" value="4"><label for="s4">★</label>
+              <input type="radio" id="s3" name="rating" value="3" checked><label for="s3">★</label>
+              <input type="radio" id="s2" name="rating" value="2"><label for="s2">★</label>
+              <input type="radio" id="s1" name="rating" value="1"><label for="s1">★</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Your Feedback</label>
+            <textarea id="fb_message" placeholder="Share your experience..." required style="min-height:100px"></textarea>
+          </div>
+
+          <button type="submit" class="feedback-submit">
+            <i class="fa-solid fa-paper-plane"></i> Submit Feedback
+          </button>
+        </form>
+      </div>
+
+      <!-- REVIEWS DISPLAY -->
+      <div class="reviews-card">
+        <h3>💬 What People Say</h3>
+
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar">R</div>
+            <div>
+              <div class="review-name">Ravi Kumar</div>
+              <span class="review-role role-donor">Donor</span>
+            </div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <p class="review-text">"The pickup was quick and the team was very professional. Happy to donate regularly through this platform!"</p>
+        </div>
+
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar" style="background:#1976d2">S</div>
+            <div>
+              <div class="review-name">Seetha Lakshmi</div>
+              <span class="review-role role-receiver">NGO Receiver</span>
+            </div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <p class="review-text">"The food quality was excellent and delivery was on time. This system has helped us feed 50+ people every week."</p>
+        </div>
+
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar" style="background:#f57c00">P</div>
+            <div>
+              <div class="review-name">Priya Nair</div>
+              <span class="review-role role-donor">Donor</span>
+            </div>
+            <div class="review-stars">★★★★☆</div>
+          </div>
+          <p class="review-text">"Very easy to use. I donated leftover food from our office event and it reached the needy within hours!"</p>
+        </div>
+
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar" style="background:#2e7d32">A</div>
+            <div>
+              <div class="review-name">Arjun Selvam</div>
+              <span class="review-role role-receiver">NGO Receiver</span>
+            </div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <p class="review-text">"The organic waste donation feature is brilliant. Our farm has been receiving compostable waste regularly now."</p>
+        </div>
+
+        <div id="dynamic-reviews"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Food <span>Donate</span></div>
+        <p>Collecting excess food from donors and distributing it to those in need.</p>
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="home.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.php">Profile</a>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p><i class="fa-solid fa-envelope" style="color:var(--green);margin-right:8px"></i>fooddonate@gmail.com</p>
+        <p><i class="fa-solid fa-phone" style="color:var(--green);margin-right:8px"></i>(+00) 0000 000 000</p>
+        <p><i class="fa-solid fa-location-dot" style="color:var(--green);margin-right:8px"></i>Thiagarajar College, Madurai</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>Food Donate &copy; 2024</p></div>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    // Tab switching
+    function switchTab(role, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('feedbackRole').value = role;
+      document.getElementById('donor-header').style.display    = role === 'donor'    ? 'block' : 'none';
+      document.getElementById('receiver-header').style.display = role === 'receiver' ? 'block' : 'none';
+      document.getElementById('donor-fields').style.display    = role === 'donor'    ? 'block' : 'none';
+      document.getElementById('receiver-fields').style.display = role === 'receiver' ? 'block' : 'none';
+    }
+
+    // Feedback form submit
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const role    = document.getElementById('feedbackRole').value;
+      const name    = document.getElementById('fb_name').value.trim();
+      const message = document.getElementById('fb_message').value.trim();
+      const rating  = document.querySelector('input[name="rating"]:checked')?.value || '5';
+      if (!name || !message) return;
+
+      // Build star string
+      const stars = '★'.repeat(parseInt(rating)) + '☆'.repeat(5 - parseInt(rating));
+      const roleLabel = role === 'donor'
+        ? '<span class="review-role role-donor">Donor</span>'
+        : '<span class="review-role role-receiver">NGO Receiver</span>';
+      const colors = ['#06C167','#1976d2','#f57c00','#2e7d32','#9c27b0','#e53935'];
+      const color  = colors[Math.floor(Math.random() * colors.length)];
+
+      const reviewHTML = `
+        <div class="review-item" style="animation:fadeIn 0.4s ease">
+          <div class="review-header">
+            <div class="review-avatar" style="background:${color}">${name.charAt(0).toUpperCase()}</div>
+            <div><div class="review-name">${name}</div>${roleLabel}</div>
+            <div class="review-stars">${stars}</div>
+          </div>
+          <p class="review-text">"${message}"</p>
+        </div>`;
+
+      document.getElementById('dynamic-reviews').insertAdjacentHTML('afterbegin', reviewHTML);
+      document.getElementById('feedbackSuccess').style.display = 'block';
+      document.getElementById('feedbackForm').reset();
+      setTimeout(() => document.getElementById('feedbackSuccess').style.display = 'none', 4000);
+    });
+  </script>
+  <style>
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  </style>
 </body>
 </html>

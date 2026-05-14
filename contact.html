@@ -1,126 +1,723 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-	<meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>contact</title>
-    <link rel="stylesheet" href="home.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="stylesheet" href="chatbot/chatbot.css">
-	 
-
-</head>
-
-
-<body>
-	<header>
-        <div class="logo">Food <b style="color: #06C167;">Donate</b></div>
-        <div class="hamburger">
-            <div class="line"></div>
-            <div class="line"></div>
-            <div class="line"></div>
-        </div>
-        <nav class="nav-bar">
-            <ul>
-                <li><a href="home.html" >Home</a></li>
-                <li><a href="about.html" >About</a></li>
-                <li> <a href="contact.html" class="active">Contact</a> </li>
-                <li><a href="profile.php" >Profile</a></li>
-            </ul>
-        </nav>
-    </header>
-    <script>
-        hamburger=document.querySelector(".hamburger");
-        hamburger.onclick =function(){
-            navBar=document.querySelector(".nav-bar");
-            navBar.classList.toggle("active");
-        }
-    </script>
-    <section class="cover" >
-        
-    </section>
-	<p class="heading" style=" margin: 20px;">contact us </p>
-    
-     
-	
-   <!-- <h1 class="heading">Contact Us</h1>  -->
-   <div class="contact-form"> 
-    <form action="feedback.php" method="post"> <label for="name">Name:</label> 
-     <input type="text" id="name" name="name">
-     <br> <label for="email">Email:</label> 
-     <input type="email" id="email" name="email">
-     <br> <label for="message">Message:</label> <textarea id="message" name="message"></textarea>
-     <br> 
-     <input type="submit" value="Send" name="send"> 
-    </form> 
-   </div> 
-   <div class="contact-info" style="padding: 10px;"> 
-    <p>Email: fooddonate@gmail.com</p> 
-    <p>Phone: 555-555-5555</p> 
-    <p>Address: Thiagarajar College</p> 
-   </div> 
- 
-
-  <div class="chatbot" style="padding: 30px; background-color: rgba(151, 243, 199, 0.5);">
- <p style="font-size: 23px; text-align: center;">chat bot support <img src="bot-mini.png" alt=""height="20"></p>
-
-	
- <div id="container" class="container">
-    
-
-		<div id="chat" class="chat">
-			<div id="messages" class="messages"></div>
-			<input id="input" type="text" placeholder="Say something..." autocomplete="off" />
-		</div>
-       
-	</div>
-  <div class="help">
-    <p style="font-size: 23px; text-align: center; padding:10px;">Help & FAQs?</p>
-
-<button class="accordion">how to donate food ?</button>
-<div class="panel">
-  <p>1)click on <a href="fooddonate.html">donate</a> in home page </p>
-  <p>2)fill the details </p>
-  <p>3)click on submit</p>
- <img src="img/mobile.jpg" alt="" width="100%">
-</div>
-
-<button class="accordion">How will my donation be used?</button>
-<div class="panel">
-  <p style="padding: 10px;"> Your donation will be used to support our mission and the various programs and initiatives that we have in place. Your donation will help us to continue providing assistance and support to those in need. You can find more information about our programs and initiatives on our website. If you have any specific questions or concerns, please feel free to contact us</p>
-</div>
-
-<button class="accordion">What should I do if my food donation is near or past its expiration date?</button>
-<div class="panel">
-  <p style="padding: 10px;">We appreciate your willingness to donate, but to ensure the safety of our clients we can't accept food that is near or past its expiration date. We recommend checking expiration dates before making a donation or contact us for further guidance</p>
-  
-</div>
-  </div>
-
-  </div>
- 
-    
-</body>
-<script type="text/javascript" src="chatbot/chatbot.js" ></script>
-<script type="text/javascript" src="chatbot/constants.js" ></script> 
-<script type="text/javascript" src="chatbot/speech.js" ></script>
-<script>
-    var acc = document.getElementsByClassName("accordion");
-    var i;
-    
-    for (i = 0; i < acc.length; i++) {  
-      acc[i].addEventListener("click", function() {
-        this.classList.toggle("active");
-        var panel = this.nextElementSibling;
-        if (panel.style.maxHeight) {
-          panel.style.maxHeight = null;
-        } else {
-          panel.style.maxHeight = panel.scrollHeight + "px";
-        } 
-      });
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Food Donate</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chatbot/chatbot.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--black) 0%, #1a1a1a 100%);
+      padding: 100px 80px 80px;
+      text-align: center;
     }
-    </script>
+    .page-hero h1 { font-size: 48px; font-weight: 800; color: var(--white); margin-bottom: 16px; }
+    .page-hero h1 span { color: var(--green); }
+    .page-hero p { color: #aaa; font-size: 17px; max-width: 500px; margin: 0 auto; }
 
+    /* CONTACT GRID */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-info-card {
+      background: var(--green);
+      border-radius: 20px;
+      padding: 40px 32px;
+      color: var(--white);
+    }
+    .contact-info-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .contact-info-card p { font-size: 14px; opacity: 0.85; margin-bottom: 32px; }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .info-icon {
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .info-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .info-item p  { font-size: 13px; opacity: 0.8; margin: 0; }
+
+    .contact-form-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px 36px;
+      box-shadow: var(--shadow);
+    }
+    .contact-form-card h3 { font-size: 22px; font-weight: 700; color: var(--black); margin-bottom: 24px; }
+    .contact-form-card .btn { width: 100%; margin-top: 8px; border-radius: var(--radius-sm); }
+
+    /* CHATBOT */
+    .chatbot-section { background: var(--gray-light); }
+    .chatbot-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .chatbot-box {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .chatbot-header {
+      background: var(--green);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chatbot-header img { width: 32px; height: 32px; border-radius: 50%; }
+    .chatbot-header span { color: var(--white); font-weight: 600; font-size: 15px; }
+    #messages {
+      height: 420px;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f5f5f5;
+    }
+    #messages .response {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 90%;
+    }
+    #messages .user { align-self: flex-end; flex-direction: row-reverse; }
+    #messages .bot  { align-self: flex-start; }
+    #messages .response span {
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.7;
+      font-family: 'Poppins', sans-serif;
+      white-space: normal;
+    }
+    #messages .user span {
+      background: var(--green);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+    #messages .bot span {
+      background: white;
+      color: #333;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    #messages .avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; object-fit: cover; }
+    .typing-dots { color: #aaa; font-size: 18px; letter-spacing: 3px; animation: blink 1s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    .chatbot-input-row {
+      display: flex;
+      border-top: 1px solid #eee;
+      background: white;
+    }
+    #input {
+      flex: 1;
+      padding: 14px 16px;
+      border: none;
+      font-size: 14px;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+      background: transparent;
+    }
+    .send-btn {
+      padding: 0 18px;
+      background: var(--green);
+      border: none;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .send-btn:hover { background: var(--green-dark); }
+    #input {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-top: 1px solid #eee;
+      font-size: 14px;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* FAQ */
+    .faq-box { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--black);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+    }
+    .faq-question i { color: var(--green); transition: var(--transition); }
+    .faq-question.open i { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 20px;
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+    .faq-answer.open { max-height: 300px; padding: 0 20px 16px; }
+
+    /* WASTE ENGINE */
+    .waste-engine-section { background: #f0fdf7; }
+    .waste-tabs {
+      display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap;
+    }
+    .wtab {
+      flex: 1; min-width: 200px;
+      padding: 16px 20px; border-radius: 14px;
+      border: 2px solid #e0e0e0; background: white;
+      cursor: pointer; text-align: left;
+      font-family: 'Poppins', sans-serif; transition: 0.2s;
+    }
+    .wtab.active { border-color: var(--green); background: var(--green-light); }
+    .wtab h4 { font-size: 15px; font-weight: 700; color: var(--black); margin-bottom: 4px; }
+    .wtab p  { font-size: 12px; color: var(--gray); margin: 0; }
+    .wtab.active h4 { color: var(--green-dark); }
+    .waste-panel { display: none; }
+    .waste-panel.active { display: block; }
+    .waste-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .wchip {
+      padding: 7px 16px; border-radius: 50px;
+      border: 1.5px solid #e0e0e0; background: white;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: 0.2s; font-family: 'Poppins', sans-serif; color: #444;
+    }
+    .wchip:hover  { border-color: var(--green); color: var(--green); }
+    .wchip.active { background: var(--green); border-color: var(--green); color: white; }
+    .waste-result {
+      background: white; border-radius: 16px;
+      box-shadow: var(--shadow); overflow: hidden;
+      display: none;
+    }
+    .waste-result.show { display: block; animation: fadeUp 0.3s ease; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    .wr-header {
+      padding: 18px 22px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .wr-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .wr-header h4 { font-size: 16px; font-weight: 700; color: var(--black); }
+    .wr-header p  { font-size: 13px; color: var(--gray); margin: 0; }
+    .wr-steps { padding: 20px 22px; }
+    .wr-step {
+      display: flex; gap: 14px; margin-bottom: 16px; align-items: flex-start;
+    }
+    .wr-step:last-child { margin-bottom: 0; }
+    .wr-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--green); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+    }
+    .wr-step-text b   { display: block; font-size: 14px; color: var(--black); margin-bottom: 3px; }
+    .wr-step-text p   { font-size: 13px; color: var(--gray); margin: 0; line-height: 1.6; }
+    .wr-tip {
+      margin: 16px 22px 20px;
+      background: var(--green-light); border-left: 4px solid var(--green);
+      border-radius: 8px; padding: 12px 14px;
+      font-size: 13px; color: var(--green-dark);
+    }
+    .wr-cta {
+      margin: 0 22px 20px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px; background: var(--green);
+      color: white; border-radius: 50px; font-size: 14px;
+      font-weight: 600; text-decoration: none; transition: 0.2s;
+    }
+    @media (max-width: 768px) {
+      .page-hero { padding: 70px 20px 50px; }
+      .page-hero h1 { font-size: 32px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .chatbot-wrapper { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">Food <span>Donate</span></div>
+    <div class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="profile.php">Profile</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <h1>Get in <span>Touch</span></h1>
+    <p>Have a question or want to partner with us? We'd love to hear from you.</p>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section">
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <h3>Contact Information</h3>
+        <p>Fill out the form and we'll get back to you within 24 hours.</p>
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <h4>Email</h4>
+            <p>fooddonate@gmail.com</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <h4>Phone</h4>
+            <p>6380170435</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <h4>Address</h4>
+            <p>Sri Venkateswara College of Engineering, Sriperumbudur</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <h3>Send a Message</h3>
+
+        <!-- SUCCESS / ERROR alerts -->
+        <div id="mail-success" style="display:none;background:#e8faf2;border:1px solid #06C167;color:#05a857;padding:14px 16px;border-radius:10px;margin-bottom:16px;font-size:14px;font-weight:600">
+          ✅ Message sent! We'll reply to your email shortly.
+        </div>
+        <div id="mail-error" style="display:none;background:#fff0f0;border:1px solid #ffcccc;color:#d93025;padding:14px 16px;border-radius:10px;margin-bottom:16px;font-size:14px;font-weight:600">
+          ❌ Failed to send. Please try again or email us directly.
+        </div>
+
+        <form id="contactForm">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="from_name" placeholder="Enter your name" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="from_email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="message" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" id="sendBtn" class="btn btn-primary" style="width:100%;border-radius:8px;border:none;cursor:pointer;">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHATBOT + FAQ -->
+  <section class="section chatbot-section">
+    <p class="section-title">Help & <span>Support</span></p>
+    <div class="divider"></div>
+    <div class="chatbot-wrapper">
+
+      <div>
+        <h3 style="font-size:20px;font-weight:700;margin-bottom:16px;color:var(--black)">
+          <i class="fa-solid fa-robot" style="color:var(--green);margin-right:8px"></i>Chat with us
+        </h3>
+        <div class="chatbot-box">
+          <div class="chatbot-header">
+            <img src="img/bot-mini.png" alt="Bot">
+            <span>Foodie Bot</span>
+            <span style="margin-left:auto;font-size:12px;opacity:0.8">● Online</span>
+          </div>
+          <div id="messages"></div>
+          <div class="chatbot-input-row">
+            <input id="input" type="text" placeholder="Type a message or reply with a number..." autocomplete="off">
+            <button class="send-btn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-size:20px;font-weight:700;margin-bottom:16px;color:var(--black)">
+          <i class="fa-solid fa-circle-question" style="color:var(--green);margin-right:8px"></i>FAQs
+        </h3>
+        <div class="faq-box">
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              How do I donate food?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Click on "Donate Food" in the home page, fill in the food details (name, type, quantity, address), and submit. Our team will arrange a pickup.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              How will my donation be used?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Your donation will be distributed to verified NGOs and charities in your district. You can track the status of your donation from your profile page.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Can I donate food near its expiry date?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              To ensure the safety of recipients, we cannot accept food that is near or past its expiration date. Please check expiry dates before donating.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Can I donate cooked food?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Yes! Cooked food is accepted as long as it is freshly prepared, packaged properly, and kept at safe temperatures. Contact us for specific guidelines.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WASTE RECOMMENDATION ENGINE -->
+  <section class="section waste-engine-section" id="wasteGuide">
+    <p class="section-title">🌱 Food Waste <span>Guide</span></p>
+    <div class="divider"></div>
+    <p class="section-sub">Select your waste type and get step-by-step disposal or composting recommendations.</p>
+
+    <!-- TABS -->
+    <div class="waste-tabs">
+      <button class="wtab active" onclick="switchWaste('cooked', this)">
+        <h4>🍛 Cooked Food Waste</h4>
+        <p>Leftover meals, stale food, excess cooked items</p>
+      </button>
+      <button class="wtab" onclick="switchWaste('organic', this)">
+        <h4>🥦 Fruit & Vegetable Waste</h4>
+        <p>Peels, seeds, stems, spoiled produce</p>
+      </button>
+    </div>
+
+    <!-- COOKED PANEL -->
+    <div class="waste-panel active" id="panel-cooked">
+      <p style="font-size:13px;color:var(--gray);margin-bottom:14px">What type of cooked waste do you have?</p>
+      <div class="waste-chips">
+        <button class="wchip" onclick="showCookedGuide('rice', this)">🍚 Leftover Rice</button>
+        <button class="wchip" onclick="showCookedGuide('curry', this)">🍛 Leftover Curry / Dal</button>
+        <button class="wchip" onclick="showCookedGuide('bread', this)">🍞 Stale Bread / Roti</button>
+        <button class="wchip" onclick="showCookedGuide('mixed', this)">🥘 Mixed Cooked Food</button>
+        <button class="wchip" onclick="showCookedGuide('expired', this)">⚠️ Expired / Spoiled Food</button>
+      </div>
+      <div class="waste-result" id="cooked-result"></div>
+    </div>
+
+    <!-- ORGANIC PANEL -->
+    <div class="waste-panel" id="panel-organic">
+      <p style="font-size:13px;color:var(--gray);margin-bottom:14px">What type of organic waste do you have?</p>
+      <div class="waste-chips">
+        <button class="wchip" onclick="showOrganicGuide('peels', this)">🍊 Fruit / Vegetable Peels</button>
+        <button class="wchip" onclick="showOrganicGuide('seeds', this)">🌰 Seeds & Pits</button>
+        <button class="wchip" onclick="showOrganicGuide('stems', this)">🥬 Stems, Leaves & Roots</button>
+        <button class="wchip" onclick="showOrganicGuide('spoiled', this)">🍅 Spoiled Fruits / Veggies</button>
+        <button class="wchip" onclick="showOrganicGuide('mixed', this)">🗑️ Mixed Kitchen Waste</button>
+      </div>
+      <div class="waste-result" id="organic-result"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Food <span>Donate</span></div>
+        <p>Collecting excess food from donors and distributing it to those in need.</p>
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="home.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.php">Profile</a>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p><i class="fa-solid fa-envelope" style="color:var(--green);margin-right:8px"></i>fooddonate@gmail.com</p>
+        <p><i class="fa-solid fa-phone" style="color:var(--green);margin-right:8px"></i>(+00) 0000 000 000</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>Food Donate &copy; 2024</p></div>
+  </footer>
+
+  <script src="chatbot/constants.js?v=3"></script>
+  <script src="chatbot/chatbot.js?v=3"></script>
+  <script src="chatbot/speech.js?v=3"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn     = document.getElementById('sendBtn');
+      const success = document.getElementById('mail-success');
+      const error   = document.getElementById('mail-error');
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...';
+      btn.disabled  = true;
+      const data = {
+        name:    document.getElementById('from_name').value,
+        email:   document.getElementById('from_email').value,
+        message: document.getElementById('message').value
+      };
+      try {
+        const res = await fetch('https://formspree.io/f/mvzlybzy', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body:    JSON.stringify(data)
+        });
+        if (res.ok) {
+          success.style.display = 'block';
+          error.style.display   = 'none';
+          document.getElementById('contactForm').reset();
+        } else { throw new Error(); }
+      } catch {
+        error.style.display   = 'block';
+        success.style.display = 'none';
+      }
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+      btn.disabled  = false;
+    });
+
+    function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
+    function toggleFaq(btn) {
+      btn.classList.toggle('open');
+      btn.nextElementSibling.classList.toggle('open');
+    }
+    function sendMessage() {
+      const input = document.getElementById('input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      addUserMessage(val);
+      setTimeout(() => processInput(val), 700);
+    }
+
+    // ── WASTE GUIDE ENGINE ────────────────────────────────────────────────
+    const cookedGuides = {
+      rice: {
+        icon: '🍚', color: '#e8f5e9', title: 'Leftover Rice Disposal',
+        subtitle: 'Fresh rice can be donated. Old rice can be composted.',
+        steps: [
+          { title: 'Check if it\'s still fresh (within 24 hrs)', desc: 'If fresh and properly stored — donate it! Click the button below.' },
+          { title: 'If slightly old — dry it out', desc: 'Spread on a tray and sun-dry for 1-2 days. Dried rice can be used as animal feed or compost.' },
+          { title: 'Add to compost bin', desc: 'Mix dried rice with dry leaves or soil. Avoid adding wet rice directly as it attracts pests.' },
+          { title: 'Never flush or bin wet rice', desc: 'Wet rice in landfills produces methane gas. Always compost or dry before disposal.' },
+        ],
+        tip: '💡 Tip: Cooked rice within 24 hours is perfect for donation to NGOs. Our delivery team will pick it up from your door!',
+        cta: 'Donate This Food →', link: 'fooddonateform.php'
+      },
+      curry: {
+        icon: '🍛', color: '#fff3e0', title: 'Leftover Curry / Dal Disposal',
+        subtitle: 'Liquid food waste needs special handling.',
+        steps: [
+          { title: 'Same-day curry — donate it!', desc: 'Freshly cooked curry or dal is perfect for donation. Pack in airtight containers and submit the form.' },
+          { title: 'Day-old curry — strain the liquid', desc: 'Separate solids from liquid. Solids can be composted. Liquid can be diluted and used as plant fertiliser.' },
+          { title: 'Use curry liquid as fertiliser', desc: 'Dilute 1:10 with water and pour around plants. Rich in nutrients for soil.' },
+          { title: 'Compost the solids', desc: 'Add curry solids to compost bin with dry material like cardboard or dry leaves.' },
+        ],
+        tip: '💡 Tip: Never pour curry down the drain — it blocks pipes and pollutes water. Compost or donate instead!',
+        cta: 'Donate Fresh Curry →', link: 'fooddonateform.php'
+      },
+      bread: {
+        icon: '🍞', color: '#fce4ec', title: 'Stale Bread / Roti Disposal',
+        subtitle: 'Stale bread has many uses before composting.',
+        steps: [
+          { title: 'Still soft? Donate it!', desc: 'Bread within 1-2 days is still good for donation. NGOs and shelters accept it.' },
+          { title: 'Slightly stale — make breadcrumbs', desc: 'Dry in oven at low heat, grind into breadcrumbs. Use for cooking or donate to food banks.' },
+          { title: 'Very stale — bird/animal feed', desc: 'Break into small pieces and leave for birds or animals. Avoid mouldy bread.' },
+          { title: 'Mouldy bread — compost only', desc: 'Bury mouldy bread deep in compost bin. Cover with soil to avoid pests.' },
+        ],
+        tip: '💡 Tip: Bread composting works best when buried deep and covered with dry leaves or soil.',
+        cta: 'Donate Bread →', link: 'fooddonateform.php'
+      },
+      mixed: {
+        icon: '🥘', color: '#e8eaf6', title: 'Mixed Cooked Food Disposal',
+        subtitle: 'Sort first, then decide: donate, compost or dry.',
+        steps: [
+          { title: 'Sort by freshness', desc: 'Fresh (same day) → Donate. Day-old → Compost. Spoiled → Organic waste bin.' },
+          { title: 'Pack fresh food for donation', desc: 'Use airtight containers. Label with food name and date. Submit donation form.' },
+          { title: 'Compost the rest', desc: 'Mix cooked food waste with dry leaves, cardboard or soil in a 1:3 ratio.' },
+          { title: 'Avoid plastic bags', desc: 'Use newspaper or biodegradable bags to wrap waste before composting.' },
+        ],
+        tip: '💡 Tip: A simple rule — if you\'d eat it yourself, donate it. If not, compost it!',
+        cta: 'Donate Fresh Food →', link: 'fooddonateform.php'
+      },
+      expired: {
+        icon: '⚠️', color: '#ffebee', title: 'Expired / Spoiled Food Disposal',
+        subtitle: 'Expired food cannot be donated but can be composted.',
+        steps: [
+          { title: 'Do NOT donate expired food', desc: 'Expired or spoiled food is unsafe for consumption and cannot be accepted by NGOs.' },
+          { title: 'Remove packaging', desc: 'Take food out of plastic/metal packaging. Only organic matter goes to compost.' },
+          { title: 'Add to compost bin', desc: 'Mix with dry material (leaves, cardboard) in 1:3 ratio. Keep covered.' },
+          { title: 'Contact organic farms', desc: 'Large quantities of expired organic food can be sent to our partner farms for composting.' },
+        ],
+        tip: '💡 Tip: Expired food makes excellent compost! Contact our partner organic farms to collect large quantities.',
+        cta: 'Find Organic Farms →', link: 'home.html#wasteGuide'
+      }
+    };
+
+    const organicGuides = {
+      peels: {
+        icon: '🍊', color: '#e8f5e9', title: 'Fruit & Vegetable Peels → Compost',
+        subtitle: 'Peels are the richest organic material for composting.',
+        steps: [
+          { title: 'Collect peels in a container', desc: 'Use a small bin or bucket with a lid. Collect peels from banana, orange, potato, carrot, onion etc.' },
+          { title: 'Chop into small pieces', desc: 'Smaller pieces decompose faster. Aim for 2-3 cm pieces.' },
+          { title: 'Layer in compost bin', desc: 'Add peels (green layer) then cover with dry leaves or soil (brown layer). Repeat.' },
+          { title: 'Keep moist and turn weekly', desc: 'Sprinkle water if dry. Turn with a stick weekly to add oxygen.' },
+          { title: 'Ready in 4-6 weeks!', desc: 'Dark, crumbly compost is ready. Donate to our partner organic farms!' },
+        ],
+        tip: '💡 Tip: Citrus peels (orange, lemon) take longer to decompose. Chop finely or dry before adding.',
+        cta: 'Donate to Organic Farm →', link: 'fooddonateform.php'
+      },
+      seeds: {
+        icon: '🌰', color: '#f3e5f5', title: 'Seeds & Pits → Grow or Compost',
+        subtitle: 'Many seeds can be regrown. Others make great compost.',
+        steps: [
+          { title: 'Identify regrowable seeds', desc: 'Tomato, chilli, pumpkin, watermelon seeds can be washed, dried and replanted.' },
+          { title: 'Dry seeds before storing', desc: 'Spread on paper and air-dry for 2-3 days. Store in paper envelopes.' },
+          { title: 'Hard pits (mango, avocado)', desc: 'Crack open and add inner seed to compost. Hard shells take too long to decompose.' },
+          { title: 'Small seeds — compost directly', desc: 'Grape seeds, pomegranate seeds etc. can go directly into compost bin.' },
+        ],
+        tip: '💡 Tip: Donate regrowable seeds to our partner organic farms — they can grow fresh produce from them!',
+        cta: 'Donate Seeds to Farm →', link: 'fooddonateform.php'
+      },
+      stems: {
+        icon: '🥬', color: '#e0f2f1', title: 'Stems, Leaves & Roots → Compost',
+        subtitle: 'Green plant material is nitrogen-rich and perfect for compost.',
+        steps: [
+          { title: 'Collect stems and leaves', desc: 'Coriander stems, spinach roots, cauliflower leaves, banana stems — all compostable.' },
+          { title: 'Chop into 3-5 cm pieces', desc: 'Smaller pieces break down faster and don\'t tangle in the compost.' },
+          { title: 'Mix with dry material', desc: 'For every handful of green stems, add 2-3 handfuls of dry leaves or cardboard.' },
+          { title: 'Banana stems — special use', desc: 'Banana stems are rich in potassium. Chop and soak in water for 2 days — use as liquid fertiliser.' },
+        ],
+        tip: '💡 Tip: Banana stem water is an excellent natural fertiliser. Dilute 1:5 with water and use on plants.',
+        cta: 'Donate to Organic Farm →', link: 'fooddonateform.php'
+      },
+      spoiled: {
+        icon: '🍅', color: '#fce4ec', title: 'Spoiled Fruits & Veggies → Compost',
+        subtitle: 'Spoiled produce is too good to waste — compost it!',
+        steps: [
+          { title: 'Remove stickers and packaging', desc: 'Peel off any plastic stickers or labels. Remove rubber bands.' },
+          { title: 'Cut off mouldy parts', desc: 'If only partially spoiled, cut off bad parts. Good parts can still be composted or used.' },
+          { title: 'Chop and add to compost', desc: 'Chop into small pieces. Add to compost bin with dry leaves.' },
+          { title: 'Large quantities — contact farms', desc: 'Bulk spoiled produce can be collected by our partner organic farms for large-scale composting.' },
+        ],
+        tip: '💡 Tip: Spoiled tomatoes and fruits are excellent compost activators — they speed up decomposition!',
+        cta: 'Contact Organic Farm →', link: 'home.html'
+      },
+      mixed: {
+        icon: '🗑️', color: '#e8f5e9', title: 'Mixed Kitchen Waste → Vermicompost',
+        subtitle: 'Mixed organic waste is perfect for vermicomposting.',
+        steps: [
+          { title: 'Collect in a dedicated bin', desc: 'Keep a small green bin in your kitchen for all organic waste — peels, stems, seeds, spoiled items.' },
+          { title: 'Avoid adding meat or dairy', desc: 'Only plant-based waste for home composting. Meat attracts pests.' },
+          { title: 'Set up a vermicompost bin', desc: 'Add earthworms to a bin with organic waste. Worms convert waste to rich compost in 3-4 weeks.' },
+          { title: 'Donate to partner farms', desc: 'Our partner farms accept mixed kitchen waste for large-scale vermicomposting.' },
+          { title: 'Use compost in your garden', desc: 'Rich vermicompost improves soil quality and reduces need for chemical fertilisers.' },
+        ],
+        tip: '💡 Tip: Our partner farms near SVCE accept mixed kitchen waste every day. Use the map on the home page to find the nearest farm!',
+        cta: 'Find Nearest Farm on Map →', link: 'home.html'
+      }
+    };
+
+    function switchWaste(type, btn) {
+      document.querySelectorAll('.wtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.waste-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + type).classList.add('active');
+      document.querySelectorAll('.wchip').forEach(c => c.classList.remove('active'));
+      document.getElementById('cooked-result').classList.remove('show');
+      document.getElementById('organic-result').classList.remove('show');
+    }
+
+    function showCookedGuide(type, btn) {
+      document.querySelectorAll('#panel-cooked .wchip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderWasteResult('cooked-result', cookedGuides[type]);
+    }
+
+    function showOrganicGuide(type, btn) {
+      document.querySelectorAll('#panel-organic .wchip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderWasteResult('organic-result', organicGuides[type]);
+    }
+
+    function renderWasteResult(id, guide) {
+      const el = document.getElementById(id);
+      el.innerHTML = `
+        <div class="wr-header" style="background:${guide.color}">
+          <div class="wr-icon" style="background:white">${guide.icon}</div>
+          <div><h4>${guide.title}</h4><p>${guide.subtitle}</p></div>
+        </div>
+        <div class="wr-steps">
+          ${guide.steps.map((s,i) => `
+            <div class="wr-step">
+              <div class="wr-num">${i+1}</div>
+              <div class="wr-step-text"><b>${s.title}</b><p>${s.desc}</p></div>
+            </div>`).join('')}
+        </div>
+        <div class="wr-tip">${guide.tip}</div>
+        <a href="${guide.link}" class="wr-cta"><i class="fa-solid fa-leaf"></i> ${guide.cta}</a>
+      `;
+      el.classList.add('show');
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+</body>
 </html>
